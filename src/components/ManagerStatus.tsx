@@ -9,8 +9,14 @@ const osloTime = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Oslo",
 });
 
+// Temporary extension through midnight in Oslo on 1 December 2026.
+const activeUntil = Date.parse("2026-12-01T23:00:00Z");
+
 function isActiveNow() {
-  const parts = osloTime.formatToParts(new Date());
+  const now = new Date();
+  if (now.getTime() < activeUntil) return true;
+
+  const parts = osloTime.formatToParts(now);
   const hour = Number(parts.find((part) => part.type === "hour")?.value);
   const weekday = parts.find((part) => part.type === "weekday")?.value;
 
