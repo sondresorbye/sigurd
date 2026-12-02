@@ -3,28 +3,14 @@
 import { useEffect, useState } from "react";
 
 const osloTime = new Intl.DateTimeFormat("en-GB", {
-  weekday: "short",
   hour: "2-digit",
   hourCycle: "h23",
   timeZone: "Europe/Oslo",
 });
 
-// Temporary extension through midnight in Oslo on 1 December 2026.
-const activeUntil = Date.parse("2026-12-01T23:00:00Z");
-
 function isActiveNow() {
-  const now = new Date();
-  if (now.getTime() < activeUntil) return true;
-
-  const parts = osloTime.formatToParts(now);
-  const hour = Number(parts.find((part) => part.type === "hour")?.value);
-  const weekday = parts.find((part) => part.type === "weekday")?.value;
-
-  return (
-    (hour >= 8 && hour < 18) ||
-    (hour >= 23 && (weekday === "Fri" || weekday === "Sat")) ||
-    (hour < 4 && (weekday === "Sat" || weekday === "Sun"))
-  );
+  const hour = Number(osloTime.format(new Date()));
+  return hour !== 6;
 }
 
 export default function ManagerStatus() {
