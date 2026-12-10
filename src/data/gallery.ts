@@ -98,31 +98,6 @@ export const galleryImages: GalleryImage[] = [
     objectPosition: "center 30%",
   },
   {
-    src: "/images/1000029376.jpg",
-    alt: "Takarbeid på teglsteinstak med utsikt over boligområde",
-    caption: "Teglsteinstak i boligområde",
-  },
-  {
-    src: "/images/1000029379.jpg",
-    alt: "Montering og kontroll av snøfangere på teglsteinstak",
-    caption: "Snøfangere og taksikringer",
-  },
-  {
-    src: "/images/1000029375.jpg",
-    alt: "Sikkerhetsarbeid på tak med takstein",
-    caption: "Takstein og sikring",
-  },
-  {
-    src: "/images/1000029381.jpg",
-    alt: "Arbeid ved luftehatt på tak",
-    caption: "Luftehatt og beslag",
-  },
-  {
-    src: "/images/1000029382.jpg",
-    alt: "Takreparasjon med sikkerhetsutstyr",
-    caption: "Takreparasjon og service",
-  },
-  {
     src: "/images/24046B2D-04DE-4C61-A4F3-10106A36A73E.JPG",
     alt: "Håndlagde metallroser i stål, messing og kobber",
     caption: "Håndlagde metallroser",
