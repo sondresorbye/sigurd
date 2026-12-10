@@ -13,7 +13,6 @@ export interface GalleryImage {
  *   prosjekt-papp-gradrenne-fotbeslag.jpg
  *   prosjekt-gradrenne-overgang.jpg
  *   prosjekt-bandtekking-snofangere.jpg
- *   prosjekt-zink-pipe.jpg
  *   prosjekt-zink-pipebeslag-lys.jpg
  *   prosjekt-zink-pipebeslag-tegl.jpg
  *   prosjekt-zink-pipe-to-loep.jpg
@@ -45,11 +44,6 @@ export const galleryImages: GalleryImage[] = [
     src: "/images/prosjekt-zink-pipebeslag-lys.jpg",
     alt: "Zinkbeslag på pipe med utsikt over boligområde",
     caption: "Zink tekking",
-  },
-  {
-    src: "/images/prosjekt-zink-pipe.jpg",
-    alt: "Zink pipekasse på rødt tegltak",
-    caption: "Zink pipe",
   },
   {
     src: "/images/prosjekt-zink-pipebeslag-tegl.jpg",
