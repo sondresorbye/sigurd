@@ -10,6 +10,7 @@ export interface GalleryImage {
 
 /**
  * Drop project photos into `public/images/` with these exact names:
+ *   prosjekt-pipebeslag-to-luftehatter-naerbilde.jpg
  *   prosjekt-pipebeslag-to-luftehatter.jpg
  *   prosjekt-papp-gradrenne-fotbeslag.jpg
  *   prosjekt-gradrenne-overgang.jpg
@@ -26,6 +27,11 @@ export interface GalleryImage {
  * They show first in the gallery.
  */
 export const galleryImages: GalleryImage[] = [
+  {
+    src: "/images/prosjekt-pipebeslag-to-luftehatter-naerbilde.jpg",
+    alt: "Nærbilde av svart pipebeslag med to luftehatter på takstein",
+    caption: "Pipebeslag med to luftehatter",
+  },
   {
     src: "/images/prosjekt-pipebeslag-to-luftehatter.jpg",
     alt: "Svart pipebeslag med to luftehatter på takstein",
