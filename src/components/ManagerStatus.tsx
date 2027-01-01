@@ -8,21 +8,35 @@ const osloTime = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Oslo",
 });
 
-function isActiveNow() {
-  const hour = Number(osloTime.format(new Date()));
+const specialUntil = Date.parse("2027-01-01T01:56:51Z");
+
+function isActiveNow(now: Date) {
+  const hour = Number(osloTime.format(now));
   return hour !== 6;
 }
 
 export default function ManagerStatus() {
-  const [active, setActive] = useState<boolean | null>(null);
+  const [status, setStatus] = useState<"special" | "active" | "inactive" | null>(null);
 
   useEffect(() => {
     let timer: number | undefined;
 
     const update = () => {
       if (timer !== undefined) window.clearTimeout(timer);
-      setActive(isActiveNow());
-      timer = window.setTimeout(update, 60_000 - (Date.now() % 60_000) + 50);
+      const now = new Date();
+      setStatus(
+        now.getTime() < specialUntil
+          ? "special"
+          : isActiveNow(now)
+            ? "active"
+            : "inactive",
+      );
+      const nextMinute = 60_000 - (now.getTime() % 60_000) + 50;
+      const untilSpecialEnds = specialUntil - now.getTime() + 50;
+      timer = window.setTimeout(
+        update,
+        untilSpecialEnds > 0 ? Math.min(nextMinute, untilSpecialEnds) : nextMinute,
+      );
     };
 
     update();
@@ -39,11 +53,15 @@ export default function ManagerStatus() {
       role="status"
       aria-live="polite"
     >
-      <span
-        className={`h-2.5 w-2.5 rounded-full ${active === null ? "bg-white/50" : active ? "bg-emerald-300" : "bg-red-400"}`}
-        aria-hidden="true"
-      />
-      Daglig leder {active === null ? "" : active ? "aktiv" : "inaktiv"}
+      {status !== "special" && (
+        <span
+          className={`h-2.5 w-2.5 rounded-full ${status === null ? "bg-white/50" : status === "active" ? "bg-emerald-300" : "bg-red-400"}`}
+          aria-hidden="true"
+        />
+      )}
+      {status === "special"
+        ? "Max er sjefen i 10 minutter"
+        : `Daglig leder ${status === null ? "" : status === "active" ? "aktiv" : "inaktiv"}`}
     </div>
   );
 }
