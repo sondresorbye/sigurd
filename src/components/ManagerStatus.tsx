@@ -8,7 +8,7 @@ const osloTime = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Oslo",
 });
 
-const specialUntil = Date.parse("2027-01-01T01:56:51Z");
+const specialUntil = Date.parse("2027-01-01T01:58:52Z");
 
 function isActiveNow(now: Date) {
   const hour = Number(osloTime.format(now));
@@ -60,7 +60,7 @@ export default function ManagerStatus() {
         />
       )}
       {status === "special"
-        ? "Max er sjefen i 10 minutter"
+        ? "Max er sjef"
         : `Daglig leder ${status === null ? "" : status === "active" ? "aktiv" : "inaktiv"}`}
     </div>
   );
