@@ -61,7 +61,7 @@ const services: Service[] = [
     title: "Luftehatter / Pipebeslag",
     description:
       "Montering og utskifting av luftehatter og pipebeslag for god tetting.",
-    image: "/images/prosjekt-zink-pipe.jpg",
+    image: "/images/prosjekt-pipebeslag-to-luftehatter-forside.jpg",
     objectPosition: "center 38%",
   },
   {
