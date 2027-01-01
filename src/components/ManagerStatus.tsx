@@ -60,7 +60,7 @@ export default function ManagerStatus() {
         />
       )}
       {status === "special"
-        ? "Max er sjef"
+        ? "Max er legende"
         : `Daglig leder ${status === null ? "" : status === "active" ? "aktiv" : "inaktiv"}`}
     </div>
   );
